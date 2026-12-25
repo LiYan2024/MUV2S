@@ -11,6 +11,25 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_codebook_index(self):
+        index = records(ROOT / "evidence/model_map.csv")
+        mapping = {(r["language"], r["model"]): r["configuration"] for r in index}
+        scores = records(ROOT / "evidence/scores.csv")
+        self.assertEqual(len(index), len(mapping))
+        self.assertEqual(set(mapping), {(r["language"], r["model"]) for r in scores})
+        by_table = {"II": set(), "III": set(), "IV": set()}
+        for row in records(ROOT / "evidence/pairs.csv"):
+            if row["language"] != "avg":
+                for role in ("reference", "joint"):
+                    by_table[row["table"]].add(mapping[row["language"], row[role]])
+        self.assertEqual({k: len(v) for k, v in by_table.items()}, {"II": 11, "III": 14, "IV": 5})
+        names = set.union(*by_table.values())
+        self.assertEqual(len(names), 23)
+        sums = (ROOT / "codebooks/K5000_SHA256SUMS").read_text().splitlines()
+        self.assertEqual(len(sums), len(names))
+        self.assertEqual({s.split()[1] for s in sums}, {f"{k}.k5000.npy" for k in names})
+        self.assertEqual(len({s.split()[0] for s in sums}), len(names))
+
     def test_paper_tables(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)

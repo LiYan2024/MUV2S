@@ -75,3 +75,11 @@ K = 5000 codebook.** The two types of codebooks serve different purposes.
 See [data format, dependencies and training interfaces](docs/training.md).
 Raw MultiVSR clips, transcripts, private file lists, training state and external
 model implementations are not distributed here.
+
+## Experiment weights
+
+The [K5000 release](https://github.com/LiYan2024/MUV2S/releases/tag/k5000-v1)
+contains the **23 configuration-specific codebooks** for Tables II–IV.
+Select the correct file using the [experiment index](docs/weights.md).
+These are not the six-language centroids above or neural checkpoints.
+Numerical checks on the saved scores do not run the synthesis models.
