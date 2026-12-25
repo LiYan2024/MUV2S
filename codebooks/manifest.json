@@ -1,0 +1,29 @@
+[
+  {
+    "k": 4000,
+    "sha256": "3192371d1d6635ede05f5a2740cf9111c3d339020ea3b15c014e28dd21448f6f",
+    "histogram_sha256": "ce465a25725927f663e732857a568eae0185ebb151a8f393decef4be4a29829a",
+    "teacher_sha256": "2359b3e9dc6869cb0855119a2866f056aeb400e46252da9cbcc8e9b7aee50c8b",
+    "training_split": "train",
+    "layer": 9,
+    "passes": 10
+  },
+  {
+    "k": 5000,
+    "sha256": "b78e86c147818d31b897583fa04915e7d955ff59417d62252d061aa1618d777e",
+    "histogram_sha256": "e451ef6f4ccc9bb99ba9fa0a18c6973206c3dd7c183b2c1d074d67c868fc7a83",
+    "teacher_sha256": "2359b3e9dc6869cb0855119a2866f056aeb400e46252da9cbcc8e9b7aee50c8b",
+    "training_split": "train",
+    "layer": 9,
+    "passes": 10
+  },
+  {
+    "k": 6000,
+    "sha256": "dcee27c0aa872bb14b8162bd664d2c933338a3ac4ff4ad624daed40a7294dcd6",
+    "histogram_sha256": "5c1a11a7641c3d04d08f3ae153412c69e77cd2274d959fcacd9cca96f5fb963a",
+    "teacher_sha256": "2359b3e9dc6869cb0855119a2866f056aeb400e46252da9cbcc8e9b7aee50c8b",
+    "training_split": "train",
+    "layer": 9,
+    "passes": 10
+  }
+]
