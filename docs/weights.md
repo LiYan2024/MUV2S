@@ -24,11 +24,12 @@ They do **not** establish the WER, CER or audio quality of a trained model.
 
 ## Availability
 
-All 23 **codebooks** are available. This release does not contain neural
-encoder or decoder checkpoints. The original French 160 h codebook is
-included; no newly trained replacement model is presented as the paper
-baseline. The [evaluation notes](evaluation.md) describe how the saved
-comparisons were calculated.
+All 23 **codebooks** are available. Separately, [French monolingual weights
+and replay scores](french.md) cover the archived 100 h and 200 h systems
+and a 160 h replacement using the original codebook. The original 160 h
+pair, other languages and joint networks are not in the release.
+The [evaluation notes](evaluation.md) describe how the saved comparisons
+were calculated.
 
 | Configuration | Codebook | Used in |
 | --- | --- | --- |

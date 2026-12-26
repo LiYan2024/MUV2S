@@ -9,8 +9,8 @@ or Chinese. The models use no explicit language ID at inference.
 
 This repository contains the research components, saved evaluation aggregates and
 six-language unit-overlap analysis. It supports **offline numerical reproduction**
-without training or external services. It does not include a ready-to-run
-speech synthesis system or pretrained encoder/decoder pairs.
+without training or external services. [French monolingual checkpoints](docs/french.md)
+are available separately. The repository is not a ready-to-run synthesis system.
 
 ## Reproduce the tables
 
@@ -83,3 +83,8 @@ contains the **23 configuration-specific codebooks** for Tables II–IV.
 Select the correct file using the [experiment index](docs/weights.md).
 These are not the six-language centroids above or neural checkpoints.
 Numerical checks on the saved scores do not run the synthesis models.
+
+The [French monolingual release](https://github.com/LiYan2024/MUV2S/releases/tag/fr-monolingual-v1)
+contains the archived 100 h and 200 h pairs and a **retrained 160 h replacement**.
+See [replay results versus the printed tables](docs/french.md) before using them.
+No joint encoder/decoder pairs are included.
