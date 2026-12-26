@@ -41,9 +41,17 @@ Download each pair with the same prefix. From the repository root, to
 download and validate all six files:
 
 ```sh
-gh release download fr-monolingual-v1 --repo LiYan2024/MUV2S --dir outputs/fr --pattern '*.safetensors'
+gh release download fr-monolingual-v1 --repo LiYan2024/MUV2S --dir outputs/fr --pattern '*.safetensors*'
+python -m muv2s.restore_french outputs/fr
 (cd outputs/fr && shasum -a 256 -c ../../evidence/FRENCH_SHA256SUMS)
 ```
+
+To download just one system, use the prefix from the table in the pattern,
+for example `'mono_fr_100h.*'`, and run
+`python -m muv2s.restore_french outputs/fr --prefix mono_fr_100h`.
+The Python command validates both files against the repository checksums,
+reassembling split encoders in numerical order when needed. A file ending
+in `.001` is a binary fragment, not a standalone model.
 
 The files contain inference tensors only, not a Fairseq training checkpoint.
 Use `safetensors.torch.load_file` with the corresponding external implementations:
